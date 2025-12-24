@@ -1,0 +1,255 @@
+/* =========================================
+   1. FONTS & IMPORTS
+   ========================================= */
+/* Import Montserrat (Headings) and Inter (Body) */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Montserrat:wght@600;700;800&display=swap');
+
+/* =========================================
+   2. CSS VARIABLES
+   ========================================= */
+:root {
+    /* Colors */
+    --primary-color: #0d6efd;
+    --background-dark: #121212;
+    --sidebar-bg: rgba(5, 5, 5, 0.85);
+    --card-bg: #1e1e1e;
+    
+    /* Text Colors */
+    --text-main: #ffffff;
+    --text-muted: #a0a0a0;
+    
+    /* Status Colors (Soft) */
+    --success-bg: rgba(25, 135, 84, 0.15);
+    --success-text: #20c997;
+    --danger-bg: rgba(220, 53, 69, 0.15);
+    --danger-text: #ff6b6b;
+    --warning-bg: rgba(255, 193, 7, 0.15);
+    --warning-text: #ffda6a;
+
+    /* FONTS - The "Apple + Premium" Mix */
+    --font-heading: 'Montserrat', sans-serif;  /* Wide & Geometric */
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif; /* Clean & Apple-like */
+
+    /* Borders & Shadows */
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================================
+   3. GLOBAL BASE STYLES
+   ========================================= */
+body {
+    background-color: var(--background-dark) !important;
+    color: #e0e0e0 !important;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Clear backgrounds */
+.wrapper, .main-panel, .content, .container, .container-fluid {
+    background-color: transparent !important;
+}
+
+a { text-decoration: none; transition: color 0.2s; }
+
+/* =========================================
+   4. TYPOGRAPHY (Wide & Premium)
+   ========================================= */
+h1, h2, h3, h4, h5, h6, .navbar-brand, .modal-title {
+    font-family: var(--font-heading);
+    font-weight: 700; /* Bold */
+    letter-spacing: -0.5px; /* Slight tightening makes Montserrat look more pro */
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+
+/* Make the dashboard numbers pop */
+.display-4, .display-1 {
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+/* Table Headers - Clean & Sharp */
+thead th {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-size: 0.95rem;
+    text-transform: uppercase; /* Uppercase still looks best for data headers */
+    background-color: #121212 !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+    border-bottom: 2px solid var(--glass-border) !important;
+}
+
+/* =========================================
+   5. CUSTOM SCROLLBARS (Modern Dark Look)
+   ========================================= */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--background-dark);
+}
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* =========================================
+   6. SIDEBAR (Glassmorphism)
+   ========================================= */
+.sidebar {
+    background: var(--sidebar-bg) !important;
+    backdrop-filter: blur(12px); /* Frosted glass effect */
+    -webkit-backdrop-filter: blur(12px);
+    border-right: 1px solid var(--glass-border);
+}
+
+.nav-link {
+    font-family: var(--font-body);
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.7) !important;
+    border-radius: 8px;
+    margin-bottom: 4px;
+    transition: all 0.2s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #fff !important;
+    background-color: rgba(13, 110, 253, 0.2); /* Subtle Blue */
+    padding-left: 20px; /* Slight shift to the right on hover */
+}
+
+/* =========================================
+   7. CARDS & INTERACTIVITY
+   ========================================= */
+.card {
+    background-color: var(--card-bg) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    color: #fff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s;
+}
+
+/* Lift Effect on Hover */
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.card-header, .card-footer {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+    border-color: var(--glass-border) !important;
+}
+
+/* =========================================
+   8. MODERN SOFT BADGES
+   ========================================= */
+.badge {
+    font-family: var(--font-body);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+}
+
+/* Soft Green (Active) */
+.bg-success, .badge-success {
+    background-color: var(--success-bg) !important;
+    color: var(--success-text) !important;
+    border: 1px solid rgba(25, 135, 84, 0.2);
+}
+
+/* Soft Red (Inactive/Overdue) */
+.bg-danger, .badge-danger {
+    background-color: var(--danger-bg) !important;
+    color: var(--danger-text) !important;
+    border: 1px solid rgba(220, 53, 69, 0.2);
+}
+
+/* Soft Yellow (Pending) */
+.bg-warning, .badge-warning {
+    background-color: var(--warning-bg) !important;
+    color: var(--warning-text) !important;
+    border: 1px solid rgba(255, 193, 7, 0.2);
+}
+
+/* =========================================
+   9. TABLES (The Fix)
+   ========================================= */
+.table {
+    --bs-table-bg: transparent !important;
+    --bs-table-accent-bg: transparent !important;
+    color: #e0e0e0 !important;
+    border-color: var(--glass-border);
+    vertical-align: middle;
+}
+
+/* Striped rows - subtle dark grey */
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: rgba(255, 255, 255, 0.02) !important;
+    color: #fff !important;
+    box-shadow: none !important;
+}
+
+/* Hover rows */
+.table-hover > tbody > tr:hover > * {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    color: #fff !important;
+}
+
+thead th {
+    font-family: var(--font-heading); /* Use Bebas for table headers too */
+    letter-spacing: 1px;
+    font-size: 1.1rem;
+    background-color: #121212 !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+    border-bottom: 2px solid var(--glass-border) !important;
+    font-weight: 400;
+}
+
+/* =========================================
+   10. FORMS
+   ========================================= */
+.form-control, .form-select, input, select, textarea {
+    background-color: #2b2b2b !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    color: #fff !important;
+    border-radius: 8px;
+    padding: 10px 15px;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #333 !important;
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25) !important;
+}
+
+/* =========================================
+   11. UTILITY OVERRIDES (Fixing White Blocks)
+   ========================================= */
+/* Force dark background on anything marked 'bg-white' or 'bg-light' in HTML */
+.bg-white, .bg-light {
+    background-color: var(--card-bg) !important;
+    color: #e0e0e0 !important;
+}
+
+/* Ensure text inside those blocks is visible */
+.bg-white *, .bg-light * {
+    color: inherit; 
+}
+.bg-white h1, .bg-white h2, .bg-white h3, .bg-light h1, .bg-light h2 {
+    color: #fff !important;
+}
+
+/* Finance Page Specific Helper Classes */
+.card-income { background: rgba(25, 135, 84, 0.1) !important; border-color: rgba(25, 135, 84, 0.3) !important; }
+.card-expense { background: rgba(220, 53, 69, 0.1) !important; border-color: rgba(220, 53, 69, 0.3) !important; }
